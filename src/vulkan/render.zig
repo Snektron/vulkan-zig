@@ -322,7 +322,7 @@ const Renderer = struct {
     registry: *const reg.Registry,
     id_renderer: *IdRenderer,
     decls_by_name: std.array_hash_map.String(reg.DeclarationType),
-    structure_types: std.StringHashMap(void),
+    structure_types: std.StringHashMapUnmanaged(void),
     have_video: bool,
 
     fn init(
@@ -361,11 +361,11 @@ const Renderer = struct {
             .enumeration => |e| e,
             else => return error.InvalidRegistry,
         };
-        var structure_types = std.StringHashMap(void).init(allocator);
-        errdefer structure_types.deinit();
+        var structure_types: std.StringHashMapUnmanaged(void) = .empty;
+        errdefer structure_types.deinit(allocator);
 
         for (vk_structure_type.fields) |field| {
-            try structure_types.put(field.name, {});
+            try structure_types.put(allocator, field.name, {});
         }
 
         return Self{
