@@ -23,9 +23,9 @@ const EnumFieldMerger = struct {
         return .{
             .arena = arena,
             .registry = registry,
-            .enum_extensions = .{},
-            .api_constants = .{},
-            .field_set = .{},
+            .enum_extensions = .empty,
+            .api_constants = .empty,
+            .field_set = .empty,
         };
     }
 
