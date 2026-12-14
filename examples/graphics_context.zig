@@ -123,12 +123,7 @@ pub const GraphicsContext = struct {
 
         const dev = try initializeCandidate(self.instance, candidate);
 
-        // TODO: The DeviceWrapper struct is too big for the create function in the Zig stdlib,
-        // so work around it by pointer-casting an array.
-        const vkd: *DeviceWrapper = @ptrCast(try allocator.alignedCreate(
-            [@sizeOf(DeviceWrapper)]u8,
-            .fromByteUnits(@alignOf(DeviceWrapper)),
-        ));
+        const vkd = try allocator.create(DeviceWrapper);
         errdefer allocator.destroy(vkd);
         vkd.* = DeviceWrapper.load(dev, self.instance.wrapper.dispatch.vkGetDeviceProcAddr.?);
         self.dev = Device.init(dev, vkd);
@@ -149,8 +144,7 @@ pub const GraphicsContext = struct {
         self.instance.destroyInstance(null);
 
         // Don't forget to free the tables to prevent a memory leak.
-        const vkd_mem: *const [@sizeOf(DeviceWrapper)]u8 = @ptrCast(self.dev.wrapper);
-        self.allocator.destroy(vkd_mem);
+        self.allocator.destroy(self.dev.wrapper);
         self.allocator.destroy(self.instance.wrapper);
     }
 
