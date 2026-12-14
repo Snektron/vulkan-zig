@@ -2,6 +2,7 @@
     .name = .vulkan_zig_examples,
     .fingerprint = 0x60508bcca14cfc6d,
     .version = "0.1.0",
+    .minimum_zig_version = "0.18.0-dev.1813+f034c7617",
     .dependencies = .{
         .vulkan_zig = .{
             .path = "..",
@@ -13,6 +14,10 @@
         .glfw = .{
             .url = "git+https://github.com/allyourcodebase/glfw#74b53d74a79f66af4e0c620dd37a38796f015770",
             .hash = "glfw-0.0.0-R5AeUroIGgByZTBiH9I-eE2y7IQ5H3Vmqi9_67OFLOZ2",
+        },
+        .translate_c = .{
+            .url = "git+https://codeberg.org/ziglang/translate-c#df05238d1c11de0f5abab4111ddca558ccf5ccd1",
+            .hash = "translate_c-3.0.0-dev.5-Q_BUWrNrBwAUdJRx9GiviM-EpTLd5J3WfRCBdKTnevvD",
         },
     },
     .paths = .{""},
